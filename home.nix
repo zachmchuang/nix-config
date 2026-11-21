@@ -31,4 +31,5 @@
   gh.enable = true;
   java.enable = true;
   zsh.enable = true;
+  discord.enable = true;
 }

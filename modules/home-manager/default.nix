@@ -11,5 +11,6 @@
     ./gh.nix
     ./java.nix
     ./zsh.nix
+    ./discord.nix
   ];
 }

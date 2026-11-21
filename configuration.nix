@@ -82,6 +82,7 @@
     nautilus
     btop
     tree
+    solaar
 
     xwayland-satellite
     xdg-desktop-portal-gnome
@@ -98,6 +99,10 @@
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   greetd.enable = true;
+
+  # Allows non-root users to access Logitech receivers and Bluetooth HID devices
+  hardware.logitech.wireless.enable = true;
+  hardware.logitech.wireless.enableGraphical = true;
 
   # DO NOT CHANGE
   system.stateVersion = "26.05"; # Did you read the comment?
