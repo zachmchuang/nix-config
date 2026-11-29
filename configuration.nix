@@ -45,6 +45,13 @@
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 
+  services.cron = {
+    enable = true;
+    systemCronJobs = [
+      "@daily zach ${pkgs.bash}/bin/bash /home/zach/scripts/obsidian_backup.sh >> /home/zach/scripts/obsidian_backup.log 2>&1"
+    ];
+  };
+
   time.timeZone = "America/Montreal";
 
   i18n.defaultLocale = "en_US.UTF-8";
@@ -77,12 +84,20 @@
     mako
     brightnessctl
     vim
+    git
     signal-desktop
     slack
     nautilus
     btop
     tree
     solaar
+    arp-scan-rs
+    iw
+    python313
+    uv
+    codex
+    postgresql
+    bashInteractive
 
     xwayland-satellite
     xdg-desktop-portal-gnome
@@ -93,6 +108,8 @@
   services.openssh.enable = true;
   security.polkit.enable = true;
   services.gnome.gnome-keyring.enable = true;
+
+  services.tailscale.enable = true;
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 

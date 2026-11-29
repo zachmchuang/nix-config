@@ -15,6 +15,7 @@
 
   home.packages = with pkgs; [
     inputs.eric-config.packages.${pkgs.system}.nvim
+    obsidian
   ];
 
   programs.fastfetch.enable = true;
