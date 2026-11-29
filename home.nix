@@ -15,7 +15,6 @@
 
   home.packages = with pkgs; [
     inputs.eric-config.packages.${pkgs.system}.nvim
-    obsidian
   ];
 
   programs.fastfetch.enable = true;
@@ -33,4 +32,5 @@
   java.enable = true;
   zsh.enable = true;
   discord.enable = true;
+  obsidian.enable = true;
 }

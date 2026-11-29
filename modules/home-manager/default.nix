@@ -12,5 +12,6 @@
     ./java.nix
     ./zsh.nix
     ./discord.nix
+    ./obsidian.nix
   ];
 }
