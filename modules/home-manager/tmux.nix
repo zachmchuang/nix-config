@@ -40,12 +40,12 @@
         # bind -T copy-mode-vi y send -X copy-pipe-and-cancel "wl-copy"
         # bind-key -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "wl-copy"
 
-        bind c new-window -c "#{pane_current_path}"
-        bind '"' split-window -c "#{pane_current_path}"
-        bind % split-window -h -c "#{pane_current_path}"
-        bind C new-session
-        bind -r n if-shell '[ "$(tmux list-windows | wc -l)" -eq 1 ]' 'new-window -c "#{pane_current_path}"' 'next-window'
-             bind -r N if-shell '[ "$(tmux list-sessions | wc -l)" -eq 1 ]' 'new-session' 'switch-client -n'
+        bind c new-window -c "$HOME"
+        bind '"' split-window -c "$HOME"
+        bind % split-window -h -c "$HOME"
+        bind C new-session -c "$HOME"
+        bind -r n if-shell '[ "$(tmux list-windows | wc -l)" -eq 1 ]' 'new-window -c "$HOME"' 'next-window'
+        bind -r N if-shell '[ "$(tmux list-sessions | wc -l)" -eq 1 ]' 'new-session -c "$HOME"' 'switch-client -n'
 
         bind-key g run-shell 'tmux display-popup -w 90% -h 90% -E "cd #{pane_current_path} && lazygit"'
 
