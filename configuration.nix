@@ -117,7 +117,7 @@
 
   greetd.enable = true;
   steam.enable = true;
-  claude-desktop.enable = true;
+  claude-desktop.enable = false;
 
   # Allows non-root users to access Logitech receivers and Bluetooth HID devices
   hardware.logitech.wireless.enable = true;
