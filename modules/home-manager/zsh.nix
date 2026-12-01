@@ -18,7 +18,7 @@
         lta = "lt -a";
         l = "ls -lah";
         la = "ls -a";
-        rebuild-nix = "sudo nixos-rebuild switch --flake .#zach-nix";
+        rebuild-nix = "sudo nixos-rebuild switch --flake ~/nix-config#zach-nix";
         n = "nvim";
         cat = "bat";
         ff = "fastfetch";
