@@ -14,5 +14,8 @@
     ./discord.nix
     ./obsidian.nix
     ./claude-code.nix
+    ./codex-desktop.nix
+    ./cursor-cli.nix
+    ./claude-desktop.nix
   ];
 }

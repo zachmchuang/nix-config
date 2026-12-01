@@ -14,6 +14,9 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Official Claude Desktop Linux .deb, packaged for NixOS (not yet in nixpkgs)
+    claude-desktop.url = "github:csoftware-arigpt/nixos-claude";
   };
 
   outputs = {

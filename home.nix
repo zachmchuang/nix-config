@@ -34,4 +34,7 @@
   discord.enable = true;
   obsidian.enable = true;
   claude-code.enable = true;
+  codex-desktop.enable = true;
+  cursor-cli.enable = true;
+  claude-desktop.enable = true;
 }
