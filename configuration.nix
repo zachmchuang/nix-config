@@ -116,6 +116,7 @@
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   greetd.enable = true;
+  steam.enable = true;
 
   # Allows non-root users to access Logitech receivers and Bluetooth HID devices
   hardware.logitech.wireless.enable = true;

@@ -33,4 +33,5 @@
   zsh.enable = true;
   discord.enable = true;
   obsidian.enable = true;
+  claude-code.enable = true;
 }

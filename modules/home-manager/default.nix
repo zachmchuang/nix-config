@@ -13,5 +13,6 @@
     ./zsh.nix
     ./discord.nix
     ./obsidian.nix
+    ./claude-code.nix
   ];
 }
