@@ -128,6 +128,7 @@
     ffmpeg
     vlc
     qbittorrent
+    platformio-core
 
     xwayland-satellite
     xdg-desktop-portal-gnome
