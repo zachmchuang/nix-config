@@ -45,6 +45,17 @@
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 
+  # Compressed swap in RAM; only consumes memory as pages are swapped out.
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+  };
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 60;
+    "vm.page-cluster" = 0; # no swap readahead; pointless for zram
+  };
+
   # Daily Obsidian vault git backup. Persistent = true runs a missed backup
   # after resume/boot (cron @daily silently skipped it when the lid was closed).
   systemd.services.obsidian-backup = {
