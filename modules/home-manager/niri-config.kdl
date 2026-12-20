@@ -24,6 +24,7 @@ gestures {
 }
 
 // You can configure outputs by their name, which you can find
+ 
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
 // Find more information on the wiki:
@@ -41,13 +42,17 @@ output "DP-6" {
 	scale 1
 	position x=0 y=-1080
 }
+output "DP-3" {
+    scale 1
+    position x=0 y=-1080
+}
 
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 16
+    gaps 8
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -83,7 +88,7 @@ layout {
         // - CSS named colors: "red"
         // - RGB hex: "#rgb", "#rgba", "#rrggbb", "#rrggbbaa"
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
-        active-color "#7fc8ff"
+        active-color "#fcb058"
 
         // Color of the ring on inactive monitors.
         //
@@ -224,6 +229,8 @@ binds {
     Mod+J     { focus-workspace-down; }
     Mod+K     { focus-workspace-up; }
     Mod+L     { focus-column-right; }
+    Mod+MouseBack    { focus-column-left; }
+    Mod+MouseForward { focus-column-right; }
 
 
     Mod+Shift+Left  { move-column-left; }

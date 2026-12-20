@@ -45,11 +45,25 @@
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 
-  services.cron = {
-    enable = true;
-    systemCronJobs = [
-      "@daily zach ${pkgs.bash}/bin/bash /home/zach/scripts/obsidian_backup.sh >> /home/zach/scripts/obsidian_backup.log 2>&1"
-    ];
+  # Daily Obsidian vault git backup. Persistent = true runs a missed backup
+  # after resume/boot (cron @daily silently skipped it when the lid was closed).
+  systemd.services.obsidian-backup = {
+    description = "Commit and push Obsidian vault";
+    path = [pkgs.git pkgs.openssh];
+    serviceConfig = {
+      Type = "oneshot";
+      User = "zach";
+      ExecStart = "${pkgs.bash}/bin/bash /home/zach/scripts/obsidian_backup.sh";
+      StandardOutput = "append:/home/zach/scripts/obsidian_backup.log";
+      StandardError = "append:/home/zach/scripts/obsidian_backup.log";
+    };
+  };
+  systemd.timers.obsidian-backup = {
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnCalendar = "daily";
+      Persistent = true;
+    };
   };
 
   time.timeZone = "America/Montreal";
@@ -65,7 +79,7 @@
 
   users.users.zach = {
     isNormalUser = true;
-    extraGroups = ["wheel"];
+    extraGroups = ["wheel" "networkmanager"];
     shell = pkgs.zsh;
     home = "/home/zach";
   };
@@ -94,10 +108,15 @@
     arp-scan-rs
     iw
     python313
+    nodejs_22
     uv
     codex
     postgresql
     bashInteractive
+    yt-dlp
+    ffmpeg
+    vlc
+    qbittorrent
 
     xwayland-satellite
     xdg-desktop-portal-gnome
@@ -122,6 +141,7 @@
   # Allows non-root users to access Logitech receivers and Bluetooth HID devices
   hardware.logitech.wireless.enable = true;
   hardware.logitech.wireless.enableGraphical = true;
+  programs.solaar.userService.enable = true;
 
   # DO NOT CHANGE
   system.stateVersion = "26.05"; # Did you read the comment?

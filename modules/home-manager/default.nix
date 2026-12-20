@@ -17,5 +17,6 @@
     ./codex-desktop.nix
     ./cursor-cli.nix
     ./claude-desktop.nix
+    ./google-chrome.nix
   ];
 }

@@ -33,8 +33,9 @@
   zsh.enable = true;
   discord.enable = true;
   obsidian.enable = true;
-  claude-code.enable = false;
+  claude-code.enable = true;
   codex-desktop.enable = false;
   cursor-cli.enable = false;
-  claude-desktop.enable = false;
+  claude-desktop.enable = true;
+  google-chrome.enable = true;
 }
