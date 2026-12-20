@@ -7,8 +7,8 @@
 
       settings = {
         main = {
-          #capslock = "overload(capslock, esc)";
-          capslock = "esc";
+          capslock = "overload(capslock, esc)";
+          #capslock = "esc";
           leftalt = "leftmeta";
           leftmeta = "leftalt";
           rightalt = "rightmeta";

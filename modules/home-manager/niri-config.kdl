@@ -34,15 +34,19 @@ output "eDP-1" {
     scale 1.25
     position x=0 y=0
 }
-output "DP-5" {
+output "DP-3" {
     scale 1
     position x=0 y=-1080
 }
-output "DP-6" {
+output "DP-5" {
 	scale 1
 	position x=0 y=-1080
 }
-output "DP-3" {
+output "DP-6" {
+    scale 1
+    position x=0 y=-1080
+}
+output "DP-7" {
     scale 1
     position x=0 y=-1080
 }
@@ -234,9 +238,11 @@ binds {
 
 
     Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+MouseBack { move-column-left; }
     Mod+Ctrl+Down  { move-window-down; }
     Mod+Ctrl+Up    { move-window-up; }
     Mod+Shift+Right { move-column-right; }
+    Mod+Shift+MouseForward  { move-column-right; }
     Mod+Ctrl+H     { move-column-left; }
     Mod+Ctrl+J     { move-window-down; }
     Mod+Ctrl+K     { move-window-up; }
