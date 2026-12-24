@@ -90,7 +90,7 @@
 
   users.users.zach = {
     isNormalUser = true;
-    extraGroups = ["wheel" "networkmanager"];
+    extraGroups = ["wheel" "networkmanager" "dialout"];
     shell = pkgs.zsh;
     home = "/home/zach";
   };
@@ -129,6 +129,7 @@
     vlc
     qbittorrent
     platformio-core
+    gdu
 
     xwayland-satellite
     xdg-desktop-portal-gnome
