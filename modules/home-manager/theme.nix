@@ -1,50 +1,43 @@
-{
-  lib,
-  config,
-  pkgs,
-  ...
-}: {
-  options.theme.enable = lib.mkEnableOption "Enable theme";
-  config = lib.mkIf config.theme.enable {
-    home.packages = with pkgs; [
-      nerd-fonts.meslo-lg
-    ];
+{pkgs, ...}: {
+  home.packages = with pkgs; [
+    nerd-fonts.meslo-lg
+  ];
 
-    gtk = {
-      enable = true;
-      theme = {
-        name = "Adwaita-dark";
-        package = pkgs.gnome-themes-extra;
-      };
-      iconTheme = {
-        name = "Adwaita";
-        package = pkgs.adwaita-icon-theme;
-      };
-
-      gtk3.extraConfig = {
-        gtk-application-prefer-dark-theme = 1;
-      };
+  gtk = {
+    enable = true;
+    theme = {
+      name = "Adwaita-dark";
+      package = pkgs.gnome-themes-extra;
+    };
+    iconTheme = {
+      name = "Adwaita";
+      package = pkgs.adwaita-icon-theme;
     };
 
-    dconf.settings = {
-      "org/gnome/desktop/interface" = {
-        color-scheme = "prefer-dark";
-      };
+    gtk3.extraConfig = {
+      gtk-application-prefer-dark-theme = 1;
     };
+  };
 
-    qt = {
-      enable = true;
-      platformTheme.name = "gtk";
-      style.name = "adwaita-dark";
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
     };
+  };
 
-    home.pointerCursor = {
-      name = "phinger-cursors-dark";
-      package = pkgs.phinger-cursors;
-      size = 24;
-      gtk.enable = true;
-      x11.enable = true;
-      hyprcursor.enable = true;
-    };
+  qt = {
+    enable = true;
+    platformTheme.name = "gtk3";
+    style.name = "adwaita-dark";
+  };
+
+  home.pointerCursor = {
+    enable = true;
+    name = "phinger-cursors-dark";
+    package = pkgs.phinger-cursors;
+    size = 24;
+    gtk.enable = true;
+    x11.enable = true;
+    hyprcursor.enable = true;
   };
 }

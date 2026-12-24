@@ -1,22 +1,14 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
   ];
-
-  boot.loader.systemd-boot.enable = false;
-  boot.loader.systemd-boot.configurationLimit = 30;
 
   boot.loader.grub = {
     enable = true;
     efiSupport = true;
     device = "nodev";
-    # os-prober mislabels Arch and points it at NixOS kernels on the shared ESP
     useOSProber = false;
+    configurationLimit = 5;
 
     theme = pkgs.sleek-grub-theme.override {
       withStyle = "dark";
@@ -81,7 +73,6 @@
     isNormalUser = true;
     extraGroups = ["wheel" "networkmanager" "dialout"];
     shell = pkgs.zsh;
-    home = "/home/zach";
   };
 
   programs.firefox.enable = true;
@@ -93,32 +84,11 @@
   environment.systemPackages = with pkgs; [
     noctalia
     wget
-    waybar
     swaylock
-    mako
     brightnessctl
     vim
-    git
-    signal-desktop
-    slack
-    nautilus
-    btop
-    tree
-    solaar
     arp-scan-rs
     iw
-    python313
-    nodejs_22
-    uv
-    codex
-    postgresql
-    bashInteractive
-    yt-dlp
-    ffmpeg
-    vlc
-    qbittorrent
-    platformio-core
-    gdu
     parted
 
     xwayland-satellite
@@ -136,14 +106,17 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.auto-optimise-store = true; # hard-link duplicate store files
 
-  greetd.enable = true;
-  steam.enable = true;
-  claude-desktop.enable = false;
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
 
   # Allows non-root users to access Logitech receivers and Bluetooth HID devices
   hardware.logitech.wireless.enable = true;
-  hardware.logitech.wireless.enableGraphical = true;
+  programs.solaar.enable = true;
   programs.solaar.userService.enable = true;
 
   # DO NOT CHANGE
