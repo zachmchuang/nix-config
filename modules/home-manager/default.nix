@@ -9,5 +9,6 @@
     ./java.nix
     ./zsh.nix
     ./obsidian.nix
+    ./zen.nix
   ];
 }

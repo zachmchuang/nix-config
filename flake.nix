@@ -15,8 +15,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Official Claude Desktop Linux .deb, packaged for NixOS (not yet in nixpkgs)
-    claude-desktop.url = "github:csoftware-arigpt/nixos-claude";
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake/beta";
+      inputs = {
+        home-manager.follows = "home-manager";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
   };
 
   outputs = {

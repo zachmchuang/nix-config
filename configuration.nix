@@ -7,7 +7,6 @@
     enable = true;
     efiSupport = true;
     device = "nodev";
-    useOSProber = false;
     configurationLimit = 5;
 
     theme = pkgs.sleek-grub-theme.override {
@@ -17,7 +16,7 @@
   };
 
   boot.kernelParams = ["quiet"];
-  boot.loader.timeout = null; # wait forever at boot menu
+  boot.loader.timeout = 5; # seconds at boot menu
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "zach-nix";
@@ -27,15 +26,8 @@
   services.upower.enable = true;
 
   # Compressed swap in RAM; only consumes memory as pages are swapped out.
-  zramSwap = {
-    enable = true;
-    algorithm = "zstd";
-    memoryPercent = 50;
-  };
-  boot.kernel.sysctl = {
-    "vm.swappiness" = 60;
-    "vm.page-cluster" = 0; # no swap readahead; pointless for zram
-  };
+  zramSwap.enable = true;
+  boot.kernel.sysctl."vm.page-cluster" = 0; # no swap readahead; pointless for zram
 
   # Daily Obsidian vault git backup. Persistent = true runs a missed backup
   # after resume/boot (cron @daily silently skipped it when the lid was closed).
@@ -60,7 +52,6 @@
 
   #time.timeZone = "America/Montreal";
   time.timeZone = "America/Los_Angeles";
-  i18n.defaultLocale = "en_US.UTF-8";
 
   services.pipewire = {
     enable = true;
@@ -75,9 +66,16 @@
     shell = pkgs.zsh;
   };
 
-  programs.firefox.enable = true;
-  programs.niri.enable = true;
-  programs.zsh.enable = true;
+  programs = {
+    steam.enable = true;
+    niri.enable = true;
+    zsh.enable = true;
+
+    solaar = {
+      enable = true;
+      userService.enable = true;
+    };
+  };
 
   nixpkgs.config.allowUnfree = true;
 
@@ -92,14 +90,7 @@
     parted
 
     xwayland-satellite
-    xdg-desktop-portal-gnome
-    kdePackages.polkit-kde-agent-1
-    gnome-keyring
   ];
-
-  services.openssh.enable = true;
-  security.polkit.enable = true;
-  services.gnome.gnome-keyring.enable = true;
 
   services.tailscale.enable = true;
 
@@ -113,11 +104,6 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
-
-  # Allows non-root users to access Logitech receivers and Bluetooth HID devices
-  hardware.logitech.wireless.enable = true;
-  programs.solaar.enable = true;
-  programs.solaar.userService.enable = true;
 
   # DO NOT CHANGE
   system.stateVersion = "26.05"; # Did you read the comment?

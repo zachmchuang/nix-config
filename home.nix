@@ -14,9 +14,9 @@
   # Anything that needs settings gets its own module in modules/home-manager.
   home.packages = with pkgs; [
     inputs.eric-config.packages.${pkgs.stdenv.hostPlatform.system}.nvim
-    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
 
     # apps
+    firefox
     google-chrome
     discord
     signal-desktop

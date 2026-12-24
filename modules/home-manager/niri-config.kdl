@@ -200,7 +200,7 @@ binds {
 
 	Mod+Shift+Slash { show-hotkey-overlay; }
 
-	Mod+W { spawn "firefox"; }
+	Mod+W { spawn "zen-beta"; }
     Mod+Q { spawn "kitty"; }
     Mod+D { spawn "fuzzel"; } // no longer have fuzzel, can rebind
 	Mod+E { spawn "nautilus"; }
