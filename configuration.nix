@@ -22,17 +22,6 @@
       withStyle = "dark";
       withBanner = "Welcome, Zach";
     };
-
-    # From Arch's leftover systemd-boot entry on the shared ESP
-    extraEntries = ''
-      menuentry "Arch Linux" --class arch {
-        insmod part_gpt
-        insmod fat
-        search --no-floppy --fs-uuid --set=root EC41-E5FD
-        linux /vmlinuz-linux root=PARTUUID=78b0d380-b2b4-41d5-b1b3-0256328000c3 zswap.enabled=0 rw rootfstype=ext4
-        initrd /intel-ucode.img /initramfs-linux.img
-      }
-    '';
   };
 
   boot.kernelParams = ["quiet"];
@@ -130,6 +119,7 @@
     qbittorrent
     platformio-core
     gdu
+    parted
 
     xwayland-satellite
     xdg-desktop-portal-gnome
