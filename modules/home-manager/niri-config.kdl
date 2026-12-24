@@ -50,7 +50,10 @@ output "DP-7" {
     scale 1
     position x=-952 y=-1440
 }
-
+output "DP-8" {
+    scale 1
+    position x=-952 y=-1440
+}
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Layout
@@ -201,7 +204,7 @@ binds {
     Mod+Q { spawn "kitty"; }
     Mod+D { spawn "fuzzel"; } // no longer have fuzzel, can rebind
 	Mod+E { spawn "nautilus"; }
-    Alt+L { spawn "swaylock" "-c" "000000"; }
+    Alt+L { spawn "swaylock" "-c" "333333"; }
 
     Mod+Shift+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
 
