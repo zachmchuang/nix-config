@@ -3,6 +3,45 @@
     ./hardware-configuration.nix
   ];
 
+  #time.timeZone = "America/Montreal";
+  time.timeZone = "America/Los_Angeles";
+
+  users.users.zach = {
+    isNormalUser = true;
+    extraGroups = ["wheel" "networkmanager" "dialout"];
+    shell = pkgs.zsh;
+  };
+
+  programs = {
+    steam.enable = true;
+    niri.enable = true;
+    zsh.enable = true;
+
+    solaar = {
+      enable = true;
+      userService.enable = true;
+    };
+  };
+
+  environment.systemPackages = with pkgs; [
+    noctalia
+    wget
+    swaylock
+    brightnessctl
+    vim
+    arp-scan-rs
+    iw
+    parted
+
+    xwayland-satellite
+  ];
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+
   boot.loader.grub = {
     enable = true;
     efiSupport = true;
@@ -29,6 +68,21 @@
   zramSwap.enable = true;
   boot.kernel.sysctl."vm.page-cluster" = 0; # no swap readahead; pointless for zram
 
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
+
+  services.libinput.enable = true;
+
+  services.tailscale.enable = true;
+
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  nixpkgs.config.allowUnfree = true;
+  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.auto-optimise-store = true; # hard-link duplicate store files
+
   # Daily Obsidian vault git backup. Persistent = true runs a missed backup
   # after resume/boot (cron @daily silently skipped it when the lid was closed).
   systemd.services.obsidian-backup = {
@@ -48,61 +102,6 @@
       OnCalendar = "daily";
       Persistent = true;
     };
-  };
-
-  #time.timeZone = "America/Montreal";
-  time.timeZone = "America/Los_Angeles";
-
-  services.pipewire = {
-    enable = true;
-    pulse.enable = true;
-  };
-
-  services.libinput.enable = true;
-
-  users.users.zach = {
-    isNormalUser = true;
-    extraGroups = ["wheel" "networkmanager" "dialout"];
-    shell = pkgs.zsh;
-  };
-
-  programs = {
-    steam.enable = true;
-    niri.enable = true;
-    zsh.enable = true;
-
-    solaar = {
-      enable = true;
-      userService.enable = true;
-    };
-  };
-
-  nixpkgs.config.allowUnfree = true;
-
-  environment.systemPackages = with pkgs; [
-    noctalia
-    wget
-    swaylock
-    brightnessctl
-    vim
-    arp-scan-rs
-    iw
-    parted
-
-    xwayland-satellite
-  ];
-
-  services.tailscale.enable = true;
-
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
-
-  nix.settings.experimental-features = ["nix-command" "flakes"];
-  nix.settings.auto-optimise-store = true; # hard-link duplicate store files
-
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 14d";
   };
 
   # DO NOT CHANGE

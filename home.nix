@@ -16,7 +16,6 @@
     inputs.eric-config.packages.${pkgs.stdenv.hostPlatform.system}.nvim
 
     # apps
-    firefox
     google-chrome
     discord
     signal-desktop

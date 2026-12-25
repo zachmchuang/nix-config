@@ -10,5 +10,6 @@
     ./zsh.nix
     ./obsidian.nix
     ./zen.nix
+    ./firefox.nix
   ];
 }
